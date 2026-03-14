@@ -1,0 +1,38 @@
+
+<form [formGroup]="EmployeeModel.formCustomerGroup">
+<div>
+  <label for="empCode">Employee Code:</label>
+  <input formControlName="EmployeeCode"  type="text"  id="empCode" name="empCode">
+
+  <label for="empName">Employee Name:</label>
+  <input formControlName="EmployeeName" type="text"  id="empName" name="empName">
+
+  <label for="empAddress">Employee Address:</label>
+  <input formControlName="EmployeeAddress" type="text"  id="empAddress" name="empAddress">
+
+  <button [disabled]="!(EmployeeModel.formCustomerGroup.valid)" type="button" (click)="Add()">ADD</button> <br>
+
+</div>
+</form>
+ 
+<!-- Show errors conditionally -->
+<div *ngIf="EmployeeModel.formCustomerGroup.dirty" [hidden]="!EmployeeModel.formCustomerGroup.controls['EmployeeCode'].hasError('pattern')">
+  Employee Code format is not proper
+</div>
+<div *ngIf="EmployeeModel.formCustomerGroup.dirty" [hidden]="!EmployeeModel.formCustomerGroup.controls['EmployeeCode'].hasError('required')">
+  Employee code is required
+</div>
+<div *ngIf="EmployeeModel.formCustomerGroup.dirty" [hidden]="!EmployeeModel.formCustomerGroup.controls['EmployeeName'].hasError('required')">
+  Employee name is required
+</div>
+<div *ngIf="EmployeeModel.formCustomerGroup.dirty" [hidden]="!EmployeeModel.formCustomerGroup.controls['EmployeeAddress'].hasError('required')">
+  Employee address is required
+</div>
+
+
+<grid-ui [grid-columns]="[{'colName':'EmployeeCode'},{'colName':'EmployeeName'},{'colName':'EmployeeAddress'}]" 
+         [grid-data]="Employees"  
+         (grid-selected)="SelectedEmployee($event)"
+> </grid-ui>
+
+
